@@ -1,0 +1,18 @@
+[Unit]
+Description=BME280 Sensor Backend Server
+After=network.target mosquitto.service
+Wants=network-online.target mosquitto.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/jomol_sensor_project
+ExecStart=/usr/bin/python3 /home/pi/jomol_sensor_project/sensor_server.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

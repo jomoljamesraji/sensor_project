@@ -1,0 +1,20 @@
+[Unit]
+Description=BME280 Sensor Dashboard (React Frontend)
+After=network.target bme280-sensor.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/jomol_sensor_project/sensor-dashboard
+Environment="PATH=/usr/bin:/usr/local/bin"
+Environment="NODE_ENV=production"
+ExecStart=/usr/bin/npm run dev
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
